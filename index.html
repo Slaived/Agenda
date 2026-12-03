@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Eventos - Buffet Claudia Pinedo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="panel">
+      <div class="brand-banner">
+        <span class="business-subtitle">Buffet Claudia Pinedo</span>
+      </div>
+
+      <div class="cal-header">
+        <div class="brand-header">
+          <img
+            id="businessLogo"
+            src="https://omyyicxkbhjhgzmlsxpw.supabase.co/storage/v1/object/public/logo-clientes/1796310964791_Logo_Buffet.jpeg"
+            alt="Logo del negocio"
+            class="business-logo"
+            onerror="this.style.display='none'"
+          />
+          <h1 id="monthLabel"></h1>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn" id="prevMonth">← Anterior</button>
+          <button type="button" class="btn" id="themeToggle" aria-label="Alternar brillo o tema">Modo oscuro</button>
+          <button type="button" class="btn" id="nextMonth">Siguiente →</button>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+      </div>
+      <div class="days" id="calendarGrid"></div>
+    </section>
+
+    <aside class="panel">
+      <h2 id="selectedDateTitle">Eventos del día</h2>
+      <form id="eventForm">
+        <input type="hidden" id="eventId" />
+        <label>Fecha</label>
+        <input type="date" id="eventDate" required />
+
+        <label>Nombre o tipo de evento</label>
+        <input type="text" id="eventTitle" placeholder="Ej. Cena privada, Boda, Música en vivo" required />
+
+        <label>Nombre del cliente</label>
+        <input type="text" id="eventClient" placeholder="Ej. Mariana López" />
+
+        <label>Nombre de la empresa (opcional)</label>
+        <input type="text" id="eventCompany" placeholder="Ej. Empresa XYZ (dejar vacío si es particular)" />
+
+        <label>Logo del cliente o empresa (opcional)</label>
+        <input type="file" id="eventLogoFile" accept="image/*" />
+        <input type="url" id="eventLogoUrl" placeholder="O pega aquí la URL del logo (opcional)" />
+
+        <label>Área / Salón</label>
+        <input type="text" id="eventArea" placeholder="Ej. Terraza, Salón VIP, Todo el local" />
+
+        <label>Estado</label>
+        <select id="eventStatus"></select>
+
+        <label>Notas (invitados, menú, contacto)</label>
+        <textarea id="eventNotes" rows="2" placeholder="Ej. 35 personas, menú 3 tiempos"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar evento</button>
+          <button type="button" class="btn" id="clearForm">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="dayEventsList"></div>
+    </aside>
+  </div>
+
+  <script>
+    window.APP_CONFIG = {
+      supabaseUrl: "https://omyyicxkbhjhgzmlsxpw.supabase.co",
+      supabaseKey: "sb_publishable_JGDHx06LQS5nQH0j5LnyvQ_K5nHgDQJ",
+      tableName: "eventos",
+      locale: "es-MX",
+      statuses: ["Confirmado", "Anticipo", "Pendiente"]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
