@@ -7,6 +7,35 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- PORTADA DE AGENDA -->
+<section id="agendaCover" class="cover-screen" aria-label="Portada de la agenda">
+  <div class="cover-book">
+    <div class="cover-spine" aria-hidden="true"></div>
+    <div class="cover-content">
+      <span class="cover-tag">Agenda de Eventos</span>
+      <h1 class="cover-title">Buffet Claudia Pinedo</h1>
+      <p class="cover-subtitle">Registro digital de eventos y clientes</p>
+
+      <!-- Opcional: PIN corto de acceso (por defecto 1234; puedes dejarlo vacío si solo quieres abrir con un clic) -->
+      <div class="cover-auth">
+        <label for="coverPinInput" class="cover-label">Clave de acceso (opcional)</label>
+        <input
+          id="coverPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="Ej. 1234 o deja en blanco"
+          class="cover-input"
+        />
+        <p id="coverError" class="cover-error" role="alert"></p>
+      </div>
+
+      <div class="cover-actions">
+        <button id="openAgendaBtn" type="button" class="btn-primary">Abrir agenda</button>
+      </div>
+    </div>
+  </div>
+</section>
   <div class="app">
     <section class="panel">
       <div class="brand-banner">
@@ -26,6 +55,7 @@
         </div>
 
         <div class="header-actions">
+          <button id="closeCoverBtn" type="button" class="btn-secondary">Cerrar portada</button>
           <button type="button" class="btn" id="prevMonth">← Anterior</button>
           <button type="button" class="btn" id="themeToggle" aria-label="Alternar brillo o tema">Modo oscuro</button>
           <button type="button" class="btn" id="nextMonth">Siguiente →</button>

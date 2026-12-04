@@ -12,6 +12,8 @@ const sb =
     : null;
 
 const THEME_STORAGE_KEY = "agenda_buffet_theme";
+const AGENDA_PIN = "1234"; // Cámbiala al PIN que quieras o déjala "" si no quieres pedir clave
+const COVER_STORAGE_KEY = "agenda_claudia_pinedo_open";
 
 let currentMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let selectedDate = formatDateKey(new Date());
@@ -37,6 +39,12 @@ const clearFormBtn = document.getElementById("clearForm");
 const prevMonthBtn = document.getElementById("prevMonth");
 const nextMonthBtn = document.getElementById("nextMonth");
 const themeToggleBtn = document.getElementById("themeToggle");
+
+const coverEl = document.getElementById("agendaCover");
+const pinInputEl = document.getElementById("coverPinInput");
+const coverErrorEl = document.getElementById("coverError");
+const openAgendaBtn = document.getElementById("openAgendaBtn");
+const closeCoverBtn = document.getElementById("closeCoverBtn");
 
 function formatDateKey(date) {
   const y = date.getFullYear();
@@ -69,7 +77,33 @@ function initTheme() {
   try {
     saved = localStorage.getItem(THEME_STORAGE_KEY);
   } catch (_) {}
-  applyTheme(saved === "dark" ? "dark" : "light");
+  applyTheme(saved === "light" ? "light" : "dark");
+}
+
+function setCoverOpen(isOpen) {
+  if (!coverEl) return;
+  coverEl.classList.toggle("is-hidden", isOpen);
+  try {
+    sessionStorage.setItem(COVER_STORAGE_KEY, isOpen ? "1" : "0");
+  } catch (_) {}
+  if (coverErrorEl) coverErrorEl.textContent = "";
+  if (!isOpen && pinInputEl) {
+    pinInputEl.value = "";
+  }
+}
+
+function handleOpenAgenda() {
+  if (!AGENDA_PIN) {
+    setCoverOpen(true);
+    return;
+  }
+
+  const enteredPin = pinInputEl ? pinInputEl.value.trim() : "";
+  if (enteredPin === AGENDA_PIN) {
+    setCoverOpen(true);
+  } else if (coverErrorEl) {
+    coverErrorEl.textContent = "Clave incorrecta. Intenta de nuevo.";
+  }
 }
 
 function populateStatuses() {
@@ -352,6 +386,9 @@ eventForm.addEventListener("submit", async (e) => {
     await loadMonthEvents();
     renderCalendar();
     renderDayEvents();
+
+    // Cierra la portada automáticamente al terminar de agendar
+    setCoverOpen(false);
   } catch (err) {
     alert(err.message || "Ocurrió un error al guardar el evento.");
   }
@@ -380,19 +417,22 @@ if (themeToggleBtn) {
   });
 }
 
+openAgendaBtn?.addEventListener("click", handleOpenAgenda);
+pinInputEl?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handleOpenAgenda();
+});
+closeCoverBtn?.addEventListener("click", () => setCoverOpen(false));
+
 (async function init() {
   initTheme();
+  let savedOpen = false;
+  try {
+    savedOpen = sessionStorage.getItem(COVER_STORAGE_KEY) === "1" && !AGENDA_PIN;
+  } catch (_) {}
+  setCoverOpen(savedOpen);
   populateStatuses();
   resetForm(selectedDate);
   await loadMonthEvents();
   renderCalendar();
   renderDayEvents();
 })();
-
-function initTheme() {
-  let saved = null;
-  try {
-    saved = localStorage.getItem(THEME_STORAGE_KEY);
-  } catch (_) {}
-  applyTheme(saved === "light" ? "light" : "dark");
-}
